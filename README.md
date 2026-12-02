@@ -53,3 +53,21 @@ La liste peut être filtrée par statut avec `?statut=EN_COURS`. La variante du 
 ## Version
 
 La note de version de `v1.0.0` est disponible dans [CHANGELOG.md](CHANGELOG.md).
+
+## Analyse du projet
+
+TaskLab est une application Django de gestion de tâches. L’application `taches`
+fournit les opérations de création, modification et suppression, ainsi qu’une
+liste filtrable par statut et par priorité basse. Les tâches ont une priorité
+contrainte entre 1 et 3, et le formulaire valide notamment le titre et la
+priorité.
+
+Le projet utilise SQLite en développement, des variables d’environnement pour
+la configuration, des migrations versionnées et GitHub Actions pour exécuter
+les tests. La suite actuelle couvre le modèle, les formulaires, les filtres et
+les principales opérations CRUD.
+
+Les limites principales sont l’absence de comptes et de permissions par
+utilisateur, ainsi que de recherche et de pagination dans la liste. La valeur
+de repli de `SECRET_KEY` est réservée au développement ; configure une clé
+sécurisée et `DEBUG=False` en production.
