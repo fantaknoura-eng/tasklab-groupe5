@@ -110,3 +110,24 @@ class TacheTests(TestCase):
 
         self.assertRedirects(response, reverse("liste_taches"))
         self.assertFalse(Tache.objects.filter(pk=tache.pk).exists())
+
+    def test_suppression_par_post(self):
+        tache = Tache.objects.create(titre="Tâche à supprimer")
+
+        response = self.client.post(
+            reverse("supprimer_tache", args=[tache.pk])
+        )
+
+        self.assertRedirects(response, reverse("liste_taches"))
+        self.assertFalse(Tache.objects.filter(pk=tache.pk).exists())
+
+    def test_priorite_superieure_a_trois_est_refusee(self):
+        form = TacheForm(data={
+            "titre": "Tester la priorité",
+            "description": "",
+            "statut": "A_FAIRE",
+            "priorite": 4,
+        })
+
+        self.assertFalse(form.is_valid())
+        self.assertIn("priorite", form.errors)
